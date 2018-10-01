@@ -2,7 +2,7 @@ If you see the following, you need to install BerkeleyDB STL headers, or tell R 
 
 Ubuntu/g++
 ```
-* installing *source* package ‘PeakSegPipeline’ ...
+* installing *source* package ‘PeakSegDisk’ ...
 ** libs
 g++ -std=c++0x -I/home/thocking/lib64/R/include -DNDEBUG  -I/usr/local/include    -fpic  -g -O2 -c PeakSegFPOPLog.cpp -o PeakSegFPOPLog.o
 PeakSegFPOPLog.cpp:10:26: error: dbstl_vector.h: No such file or directory
@@ -12,7 +12,7 @@ PeakSegFPOPLog.cpp: In function ‘int PeakSegFPOP_disk(char*, char*)’:
 MacOS/clang++
 ```
 * installing to library '/Library/Frameworks/R.framework/Versions/3.2/Resources/library'
-* installing *source* package 'PeakSegPipeline' ...
+* installing *source* package 'PeakSegDisk' ...
 ** libs
 clang++ -std=c++11 -I/Library/Frameworks/R.framework/Resources/include -DNDEBUG  -I/usr/local/include -I/usr/local/include/freetype2 -I/opt/X11/include    -fPIC  -Wall -mtune=core2 -g -O2 -c PeakSegFPOPLog.cpp -o PeakSegFPOPLog.o
 PeakSegFPOPLog.cpp:10:10: fatal error: 'dbstl_vector.h' file not found
@@ -20,7 +20,7 @@ PeakSegFPOPLog.cpp:10:10: fatal error: 'dbstl_vector.h' file not found
          ^
 1 error generated.
 make: *** [PeakSegFPOPLog.o] Error 1
-ERROR: compilation failed for package 'PeakSegPipeline'
+ERROR: compilation failed for package 'PeakSegDisk'
 ```
 
 If you install BerkeleyDB STL to a standard directory, e.g. /usr/local, then you should be able to redo the package installation/compilation and everything should work fine. The easiest way to do this is with your system package manager, for example on Ubuntu the following commands install a C++ compiler and the BerkeleyDB STL development library.
@@ -54,43 +54,43 @@ CPPFLAGS=-I${HOME}/include
 LDFLAGS=-L${HOME}/lib -Wl,-rpath=${HOME}/lib
 ```
 
-After you do that, you should see the following when you install PeakSegPipeline.
+After you do that, you should see the following when you install PeakSegDisk.
 
 MacOS/clang++
 ```
 * installing to library '/Library/Frameworks/R.framework/Versions/3.2/Resources/library'
-* installing *source* package 'PeakSegPipeline' ...
+* installing *source* package 'PeakSegDisk' ...
 ** libs
 clang++ -std=c++11 -I/Library/Frameworks/R.framework/Resources/include -DNDEBUG  -I/Users/wireless/include    -fPIC  -Wall -mtune=core2 -g -O2 -c PeakSegFPOPLog.cpp -o PeakSegFPOPLog.o
 clang++ -std=c++11 -I/Library/Frameworks/R.framework/Resources/include -DNDEBUG  -I/Users/wireless/include    -fPIC  -Wall -mtune=core2 -g -O2 -c funPieceListLog.cpp -o funPieceListLog.o
 clang++ -std=c++11 -I/Library/Frameworks/R.framework/Resources/include -DNDEBUG  -I/Users/wireless/include    -fPIC  -Wall -mtune=core2 -g -O2 -c interface.cpp -o interface.o
-clang++ -std=c++11 -dynamiclib -Wl,-headerpad_max_install_names -undefined dynamic_lookup -single_module -multiply_defined suppress -L/Library/Frameworks/R.framework/Resources/lib -L/Users/wireless/lib -o PeakSegPipeline.so PeakSegFPOPLog.o funPieceListLog.o interface.o -ldb_stl -F/Library/Frameworks/R.framework/.. -framework R -Wl,-framework -Wl,CoreFoundation
-installing to /Library/Frameworks/R.framework/Versions/3.2/Resources/library/PeakSegPipeline/libs
+clang++ -std=c++11 -dynamiclib -Wl,-headerpad_max_install_names -undefined dynamic_lookup -single_module -multiply_defined suppress -L/Library/Frameworks/R.framework/Resources/lib -L/Users/wireless/lib -o PeakSegDisk.so PeakSegFPOPLog.o funPieceListLog.o interface.o -ldb_stl -F/Library/Frameworks/R.framework/.. -framework R -Wl,-framework -Wl,CoreFoundation
+installing to /Library/Frameworks/R.framework/Versions/3.2/Resources/library/PeakSegDisk/libs
 ** R
 ** preparing package for lazy loading
 ** help
 *** installing help indices
 ** building package indices
 ** testing if installed package can be loaded
-* DONE (PeakSegPipeline)
+* DONE (PeakSegDisk)
 ```
 
 Ubuntu/g++
 ```
 * installing to library ‘/gs/home/thocking/lib64/R/library’
-* installing *source* package ‘PeakSegPipeline’ ...
+* installing *source* package ‘PeakSegDisk’ ...
 ** libs
 g++ -std=c++0x -I/home/thocking/lib64/R/include -DNDEBUG  "-I/home/thocking/include"    -fpic  -g -O2 -c PeakSegFPOPLog.cpp -o PeakSegFPOPLog.o
 g++ -std=c++0x -I/home/thocking/lib64/R/include -DNDEBUG  "-I/home/thocking/include"    -fpic  -g -O2 -c funPieceListLog.cpp -o funPieceListLog.o
 g++ -std=c++0x -I/home/thocking/lib64/R/include -DNDEBUG  "-I/home/thocking/include"    -fpic  -g -O2 -c interface.cpp -o interface.o
-g++ -std=c++0x -shared -L/home/thocking/lib -Wl,-rpath=/home/thocking/lib -o PeakSegPipeline.so PeakSegFPOPLog.o funPieceListLog.o interface.o -ldb_stl
-installing to /gs/home/thocking/lib64/R/library/PeakSegPipeline/libs
+g++ -std=c++0x -shared -L/home/thocking/lib -Wl,-rpath=/home/thocking/lib -o PeakSegDisk.so PeakSegFPOPLog.o funPieceListLog.o interface.o -ldb_stl
+installing to /gs/home/thocking/lib64/R/library/PeakSegDisk/libs
 ** R
 ** preparing package for lazy loading
 ** help
 *** installing help indices
 ** building package indices
 ** testing if installed package can be loaded
-* DONE (PeakSegPipeline)
+* DONE (PeakSegDisk)
 ```
 
