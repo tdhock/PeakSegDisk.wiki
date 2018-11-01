@@ -1,5 +1,20 @@
 If you see the following, you need to install BerkeleyDB STL headers, or tell R where to find them.
 
+Windows
+```
+* installing *source* package 'PeakSegDisk' ...
+** libs
+
+*** arch - i386
+C:/Rtools/mingw_32/bin/g++  -std=gnu++11 -I"c:/R/include" -DNDEBUG          -O2 -Wall  -mtune=generic -c PeakSegFPOPLog.cpp -o PeakSegFPOPLog.o
+PeakSegFPOPLog.cpp:6:26: fatal error: dbstl_vector.h: No such file or directory
+ #include <dbstl_vector.h>
+                          ^
+compilation terminated.
+make: *** [c:/R/etc/i386/Makeconf:216: PeakSegFPOPLog.o] Error 1
+ERROR: compilation failed for package 'PeakSegDisk'
+```
+
 Ubuntu/g++
 ```
 * installing *source* package ‘PeakSegDisk’ ...
