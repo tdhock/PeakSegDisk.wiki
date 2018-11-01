@@ -1,6 +1,8 @@
+** The errors you see
+
 If you see the following, you need to install BerkeleyDB STL headers, or tell R where to find them.
 
-Windows
+Windows/g++
 ```
 * installing *source* package 'PeakSegDisk' ...
 ** libs
@@ -38,6 +40,8 @@ make: *** [PeakSegFPOPLog.o] Error 1
 ERROR: compilation failed for package 'PeakSegDisk'
 ```
 
+** Installing using a package manager
+
 If you install BerkeleyDB STL to a standard directory, e.g. /usr/local, then you should be able to redo the package installation/compilation and everything should work fine. The easiest way to do this is with your system package manager, for example on Ubuntu the following commands install a C++ compiler and the BerkeleyDB STL development library.
 
 ```
@@ -45,7 +49,11 @@ sudo aptitude install build-essential libdb6.0++-dev libdb6.0-stl-dev
 
 ```
 
-However if you don't have root, you may need to install BerkeleyDB STL to a non-standard directory, e.g. your home directory:
+** Installing from source
+
+Berkeley DB docs are here https://docs.oracle.com/cd/E17276_01/html/installation/build_win.html
+
+If you don't have root, you may need to install BerkeleyDB STL to a non-standard directory, e.g. your home directory:
 ```
 curl -OL http://download.oracle.com/berkeley-db/db-6.2.23.NC.tar.gz
 tar xf db-6.2.23.NC.tar.gz
