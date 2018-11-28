@@ -1,3 +1,5 @@
+NB: Berkeley DB is no longer required, because it was too complicated to compile on windows.
+
 ## The errors you see
 
 If you see the following, you need to install BerkeleyDB STL headers, or tell R where to find them.
